@@ -70,6 +70,33 @@ export const projects: Project[] = [
     external: true,
     featured: true,
   },
+
+  {
+    slug: "universo-geocentrico-modelo-1",
+    title: "Modelo geocêntrico 1 — Terra no centro",
+    description:
+      "Explore uma simulação tridimensional com a Terra imóvel no centro. Observe os movimentos do Sol, da Lua e dos planetas, pause a animação e investigue os astros pelos controles interativos.",
+    image: "/images/projects/universo-geocentrico-modelo-1.webp",
+    imageAlt: "A Terra vista do espaço, com continentes e oceanos iluminados.",
+    category: "Astronomia • Modelo interativo",
+    tags: ["Terra no centro", "Simulação 3D", "Controles interativos"],
+    url: "https://universo.escaninhodigital.com.br",
+    external: true,
+    buttonLabel: "Explorar o modelo",
+  },
+  {
+    slug: "universo-geocentrico-modelo-2",
+    title: "Modelo geocêntrico 2 — movimentos dos astros",
+    description:
+      "Explore uma segunda representação interativa do universo geocêntrico. Observe os movimentos orbitais e compare a disposição dos astros e os recursos de visualização com o Modelo 1.",
+    image: "/images/projects/universo-geocentrico-modelo-2.webp",
+    imageAlt: "Globo terrestre sobre um fundo escuro, representando o estudo da Terra e do universo.",
+    category: "Astronomia • Modelo interativo",
+    tags: ["Outra representação", "Órbitas", "Comparação de modelos"],
+    url: "https://universos.escaninhodigital.com.br",
+    external: true,
+    buttonLabel: "Explorar o modelo",
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
@@ -78,4 +105,8 @@ export function getProjectBySlug(slug: string): Project | undefined {
 
 export function getFeaturedProjects(): Project[] {
   return projects.filter((project) => project.featured);
+}
+
+export function getGeocentricProjects(): Project[] {
+  return projects.filter((project) => project.slug?.startsWith("universo-geocentrico-modelo-"));
 }
