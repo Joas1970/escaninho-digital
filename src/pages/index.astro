@@ -3,10 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import NavCard from "../components/NavCard.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
-import { getFeaturedProjects, getGeocentricProjects } from "../data/projects";
+import { getAstronomyModelProjects, getFeaturedProjects } from "../data/projects";
 
 const featuredProjects = getFeaturedProjects();
-const geocentricProjects = getGeocentricProjects();
+const astronomyModelProjects = getAstronomyModelProjects();
 ---
 
 <BaseLayout
@@ -90,16 +90,16 @@ const geocentricProjects = getGeocentricProjects();
     </div>
   </section>
 
-  <section class="section section--muted home-section home-geocentric" aria-labelledby="geocentric-title">
+  <section class="section section--muted home-section home-astronomy" aria-labelledby="astronomy-title">
     <div class="container">
       <div class="section-header">
-        <h2 id="geocentric-title">Compare dois modelos geocêntricos</h2>
+        <h2 id="astronomy-title">Modelos do Universo</h2>
         <p>
-          Explore cada representação e compare a posição da Terra, os movimentos dos astros
-          e os recursos interativos. Abra os modelos em novas abas para observá-los lado a lado.
+          Compare representações geocêntricas e heliocêntricas. Observe como cada modelo organiza
+          a Terra, o Sol e os movimentos dos astros. Abra os modelos em novas abas para explorá-los.
         </p>
       </div>
-      <ProjectGrid projects={geocentricProjects} />
+      <ProjectGrid projects={astronomyModelProjects} />
     </div>
   </section>
 </BaseLayout>
@@ -148,13 +148,13 @@ const geocentricProjects = getGeocentricProjects();
     }
   }
 
-  .home-geocentric :global(.card-grid) {
+  .home-astronomy :global(.card-grid) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1.5rem, 3vw, 2rem);
   }
 
   @media (max-width: 700px) {
-    .home-geocentric :global(.card-grid) {
+    .home-astronomy :global(.card-grid) {
       grid-template-columns: 1fr;
     }
   }

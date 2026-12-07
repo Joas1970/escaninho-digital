@@ -97,6 +97,19 @@ export const projects: Project[] = [
     external: true,
     buttonLabel: "Explorar o modelo",
   },
+  {
+    slug: "universo-heliocentrico-modelo",
+    title: "Modelo heliocêntrico — Sol no centro",
+    description:
+      "Explore uma simulação tridimensional do Sistema Solar com o Sol no centro. Acompanhe os planetas em órbita, ajuste a velocidade do tempo e investigue a revolução copernicana por meio de controles interativos.",
+    image: "/images/projects/universo-heliocentrico.jpg",
+    imageAlt: "Representação panorâmica do Sistema Solar, com o Sol e os planetas alinhados sobre um fundo escuro.",
+    category: "Astronomia • Modelo interativo",
+    tags: ["Sol no centro", "Simulação 3D", "Revolução copernicana"],
+    url: "https://universo-heliocentrico.escaninhodigital.com.br/",
+    external: true,
+    buttonLabel: "Explorar o modelo",
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
@@ -109,4 +122,12 @@ export function getFeaturedProjects(): Project[] {
 
 export function getGeocentricProjects(): Project[] {
   return projects.filter((project) => project.slug?.startsWith("universo-geocentrico-modelo-"));
+}
+
+export function getAstronomyModelProjects(): Project[] {
+  return projects.filter(
+    (project) =>
+      project.slug?.startsWith("universo-geocentrico-modelo-") ||
+      project.slug === "universo-heliocentrico-modelo",
+  );
 }
